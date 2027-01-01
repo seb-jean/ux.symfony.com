@@ -1,0 +1,44 @@
+{% set buddy = this.buddy %}
+
+<article
+    {{ attributes.defaults({
+        class: 'SwipeCard flex cursor-grab flex-col overflow-hidden rounded-2xl border bg-body shadow-lg select-none inert:shadow-none active:cursor-grabbing',
+        'data-controller': 'swipe',
+        'data-action': 'pointerdown->swipe#start pointermove->swipe#move pointerup->swipe#end pointercancel->swipe#end',
+    }) }}
+>
+    <div class="relative grid flex-1 place-items-center bg-[hsl(var(--hue)_80%_88%)]" style="--hue: {{ buddy.id * 47 }}">
+        <span class="text-[7rem] leading-none" aria-hidden="true">{{ buddy.emoji }}</span>
+        <span class="SwipeCard__stamp SwipeCard__stamp--like" aria-hidden="true">Like</span>
+        <span class="SwipeCard__stamp SwipeCard__stamp--pass" aria-hidden="true">Pass</span>
+    </div>
+
+    <div class="p-4">
+        <h3 class="m-0 text-xl font-bold">{{ buddy.name }}, {{ buddy.age }}</h3>
+        <p class="mt-1 mb-4 min-h-10 text-sm text-muted" id="bio-{{ buddy.id }}">{{ buddy.bio }}</p>
+        <div class="flex justify-center gap-6">
+            <button
+                class="grid size-12 cursor-pointer place-items-center rounded-full border border-border bg-body hover:bg-subtle"
+                type="button"
+                aria-label="Pass on {{ buddy.name }}"
+                aria-describedby="bio-{{ buddy.id }}"
+                data-swipe-target="pass"
+                data-live-action-param="pass"
+                data-action="swipe#leave live#action"
+            >
+                <twig:ux:icon name="lucide:x" class="size-6" />
+            </button>
+            <button
+                class="grid size-12 cursor-pointer place-items-center rounded-full border border-purple bg-purple text-white hover:opacity-90"
+                type="button"
+                aria-label="Like {{ buddy.name }}"
+                aria-describedby="bio-{{ buddy.id }}"
+                data-swipe-target="like"
+                data-live-action-param="like"
+                data-action="swipe#leave live#action"
+            >
+                <twig:ux:icon name="lucide:heart" class="size-6" />
+            </button>
+        </div>
+    </div>
+</article>

@@ -134,6 +134,7 @@
 @import "./components/_DemoContainer.css";
 @import "./components/_Icon.css";
 @import "./components/_ProductGrid.css";
+@import "./components/_SwipeCard.css";
 @import "./components/_Terminal.css";
 @import "./components/_PaginationLanding.css";
 @import "./components/_LivePagination.css";

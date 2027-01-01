@@ -1,0 +1,15 @@
+<div {{ attributes.defaults({
+    class: 'grid overflow-clip bg-subtle text-body-text lg:h-full lg:grid-cols-[minmax(0,1fr)_20rem]',
+}) }}>
+    <div class="SwipeDeck m-auto h-[28rem] w-full max-w-[20rem] px-4 pt-4 pb-10">
+        {% for buddy in this.buddies %}
+            <twig:SwipeCard key="buddy-{{ buddy.id }}" id="{{ buddy.id }}" :inert="not loop.first" />
+        {% endfor %}
+        <div class="hidden flex-col place-self-center text-center only:flex">
+            <p class="mb-2">That was everyone!</p>
+            <a class="font-semibold underline" href="{{ path('app_demo_live_component_swipe_cards') }}">Start again</a>
+        </div>
+    </div>
+
+    <twig:SwipeMatches />
+</div>

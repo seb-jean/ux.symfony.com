@@ -174,6 +174,17 @@ class DemoRepository
             ),
             new Demo(
                 'live-component',
+                'swipe-cards',
+                name: 'Swipe Cards',
+                description: 'Swipe or click to like a profile, and find out who likes you too.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-01',
+                tags: ['remove', 'events', 'gesture', 'stimulus'],
+                longDescription: 'Each card is a [`LiveComponent`](/live-component) that leaves the page once you have answered. A small
+                    Stimulus controller adds the gesture, and CSS stacks the cards.',
+            ),
+            new Demo(
+                'live-component',
                 'live-remove',
                 name: 'Removing a Component',
                 description: 'Remove a LiveComponent after its final render, with an optional CSS exit animation.',

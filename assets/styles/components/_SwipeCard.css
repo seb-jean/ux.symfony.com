@@ -1,0 +1,73 @@
+@layer components {
+    .SwipeDeck {
+        display: grid;
+        isolation: isolate;
+    }
+
+    .SwipeCard {
+        --depth: 2;
+        --swipe: 0;
+
+        grid-area: 1 / 1;
+        z-index: calc(3 - var(--depth));
+        scale: calc(1 - var(--depth) * .05);
+        translate: calc(var(--swipe) * 1px) calc(var(--depth) * 1rem);
+        rotate: calc(var(--swipe) * .05deg);
+        touch-action: pan-y;
+
+        /* The first card without an answer is on top */
+        &:nth-child(1 of :not([aria-busy], [data-live-removing])) {
+            --depth: 0;
+        }
+
+        &:nth-child(2 of :not([aria-busy], [data-live-removing])) {
+            --depth: 1;
+        }
+
+        /* Leaves at once, comes back if the server fails */
+        &:is([aria-busy], [data-live-removing]) {
+            --depth: 0;
+            --swipe: 500;
+
+            z-index: 4;
+            opacity: 0;
+            pointer-events: none;
+
+            &[data-swiped='pass'] {
+                --swipe: -500;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &:not([data-dragging]) {
+                transition: .35s ease-out;
+                transition-property: translate, scale, rotate, opacity;
+            }
+        }
+    }
+
+    .SwipeCard__stamp {
+        position: absolute;
+        inset-block-start: 1rem;
+        border: 3px solid;
+        border-radius: .5rem;
+        padding: 0 .5rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .SwipeCard__stamp--like {
+        inset-inline-start: 1rem;
+        rotate: -12deg;
+        color: #15803d;
+        opacity: calc(var(--swipe) / 80);
+    }
+
+    .SwipeCard__stamp--pass {
+        inset-inline-end: 1rem;
+        rotate: 12deg;
+        color: #b91c1c;
+        opacity: calc(var(--swipe) / -80);
+    }
+}

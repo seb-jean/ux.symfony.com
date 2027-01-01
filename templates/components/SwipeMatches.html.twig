@@ -1,0 +1,19 @@
+{% set matches = this.matches %}
+
+<section {{ attributes.defaults({
+    class: 'border-t bg-body p-6 lg:border-t-0 lg:border-l',
+    'aria-labelledby': 'swipe-matches',
+}) }}>
+    <h2 class="m-0 text-lg font-bold" id="swipe-matches">Matches</h2>
+    <p class="mt-1 mb-4 text-sm text-muted" role="status">
+        {{ matches ? matches|first.name ~ ' likes you too!' : 'Like a card to see who likes you too.' }}
+    </p>
+    <ul class="m-0 flex list-none flex-wrap gap-4 p-0">
+        {% for buddy in matches %}
+            <li class="w-14 text-center text-xs transition duration-300 motion-safe:starting:scale-50 starting:opacity-0" id="match-{{ buddy.id }}">
+                <span class="mb-1 grid size-14 place-items-center rounded-full bg-[hsl(var(--hue)_80%_88%)] text-3xl" style="--hue: {{ buddy.id * 47 }}" aria-hidden="true">{{ buddy.emoji }}</span>
+                {{ buddy.name }}
+            </li>
+        {% endfor %}
+    </ul>
+</section>

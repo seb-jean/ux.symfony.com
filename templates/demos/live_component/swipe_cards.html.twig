@@ -1,0 +1,80 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:SwipeDeck />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/SwipeCard.php"
+                lineStart="42"
+                lineEnd="56"
+                reversed
+                :copyButton="false"
+            >
+## Give each card its own component
+
+Both actions return `LiveResponse::remove()`: this card leaves the page, and the
+others are not rendered again. Save the answer in the action, before you return.
+
+Each card sends its own request. You can answer the next one while the first is
+still on its way.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="assets/controllers/swipe-controller.js"
+                lineStart="24"
+                lineEnd="47"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Let the buttons do the work
+
+The two buttons call the actions, so the demo works with a mouse, a keyboard or
+a screen reader. The Stimulus controller only adds the gesture: it moves the
+card, then clicks the matching button.
+
+It also hands over to the next card. The cards below are `inert` until their
+turn comes, and the focus goes to the same button.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="assets/styles/components/_SwipeCard.css"
+                lineStart="18"
+                lineEnd="39"
+                language="css"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Do not wait for the server
+
+LiveComponent sets `aria-busy` on a component while its request is running, then
+`data-live-removing` before it takes it away. With these two attributes, the
+card leaves at once, and comes back if the server returns an error.
+
+`:nth-child(1 of …)` ignores the cards that are leaving, so the next one moves
+up. LiveComponent waits for the end of the transitions to remove the element.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/SwipeMatches.php"
+                lineStart="38"
+                lineEnd="42"
+                :copyButton="false"
+            >
+## Tell the other component
+
+When the like is mutual, the card emits `match`. The list of matches listens to
+this event, and renders again.
+
+Events go through the browser, so anyone can send one. In your app, use the
+event as a signal only, and read the matches from your database.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
