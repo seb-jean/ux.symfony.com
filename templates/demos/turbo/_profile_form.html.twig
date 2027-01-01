@@ -1,0 +1,42 @@
+{% form_theme form 'demos/turbo/_profile_form_theme.html.twig' %}
+
+<turbo-frame id="profile-form" class="mx-auto block min-h-[26rem] max-w-[30rem] p-6 sm:pt-16">
+    {% for profile in app.flashes('multi_step_form_success') %}
+        <h2 class="mb-4 text-2xl font-bold" tabindex="-1" autofocus>Welcome, {{ profile.name }}!</h2>
+        <p class="mb-4">{{ profile.bio }}</p>
+        <ul class="mb-8 flex list-none flex-wrap gap-2 p-0">
+            {% for interest in profile.interests %}
+                <li class="rounded-full border px-3 py-1 text-sm">{{ interest }}</li>
+            {% endfor %}
+        </ul>
+        <a class="font-semibold underline" href="{{ path('app_demo_turbo_multi_step_form') }}">Start again</a>
+    {% else %}
+        {% set field = form[form_flow_current_step(form)] %}
+        {% set index = form_flow_step_index(form) %}
+
+        <div class="mb-6 flex gap-2" aria-hidden="true">
+            {% for step in form_flow_steps(form) %}
+                <span class="h-1 flex-1 rounded-full {{ loop.index0 > index ? 'bg-surface' : 'bg-purple' }}"></span>
+            {% endfor %}
+        </div>
+        <p class="mb-1 text-sm text-muted">Step {{ index + 1 }} of {{ form_flow_total_steps(form) }}</p>
+
+        {{ form_start(form) }}
+            <h2 class="mb-4 text-2xl font-bold" id="question">
+                {{ field_label(field) }}
+            </h2>
+            {{ form_widget(field, {attr: {
+                autofocus: turbo_is_frame_request(),
+                'aria-labelledby': 'question',
+                'aria-describedby': 'details',
+            }}) }}
+            <div class="mt-2" id="details">
+                {{ form_errors(field) }}
+                {{ form_help(field) }}
+            </div>
+            <div class="mt-8 flex flex-row-reverse justify-between">
+                {{ form_rest(form) }}
+            </div>
+        {{ form_end(form) }}
+    {% endfor %}
+</turbo-frame>

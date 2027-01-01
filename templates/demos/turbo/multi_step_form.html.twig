@@ -1,0 +1,82 @@
+{% extends 'demos/turbo_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1000px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="">
+            {{ include('demos/turbo/_profile_form.html.twig') }}
+        </twig:Browser>
+    </div>
+
+    <section class="py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Form/ProfileForm.php"
+                lineStart="32"
+                lineEnd="54"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Ask one question per step
+
+A [`FormFlow`](https://symfony.com/doc/current/form/form_flow.html) is a form
+with several steps. Here, each step is a single field, so there is no other form
+type to write.
+
+The name of a step does three jobs: it is the property to fill, the name of the
+field, and the validation group to check.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Model/Profile.php"
+                lineStart="18"
+                lineEnd="44"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Check one answer at a time
+
+Each constraint belongs to the group of its step. The first screen does not
+complain about an empty introduction that nobody has asked for yet.
+
+`$currentStep` remembers the current question. The object waits in the session,
+so a reload brings back the same question and the same answers.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Controller/Demo/MultiStepFormDemoController.php"
+                lineStart="28"
+                lineEnd="42"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Send back the next question
+
+`getStepForm()` saves a valid answer and returns the next step. If the answer is
+not valid, it returns the same step with its error, and `render()` sets the
+status to 422.
+
+A Turbo Frame accepts both pages, so each step takes one request. Without a
+frame, Turbo wants a redirect after each valid form.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/_profile_form.html.twig"
+                lineStart="24"
+                lineEnd="40"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Keep your hands on the keyboard
+
+After each step, Turbo looks for `autofocus` in the frame: you can type the next
+answer right away, and a screen reader reads the question. On the first visit,
+`turbo_is_frame_request()` is false, so the page does not jump to the form.
+
+The Enter key clicks the first button of the form. This is why Continue comes
+before Back in the HTML, and CSS swaps them on the screen.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}

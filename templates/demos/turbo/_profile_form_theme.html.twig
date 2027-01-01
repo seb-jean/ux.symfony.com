@@ -1,0 +1,10 @@
+{% block _profile_form_interests_widget %}
+    <div class="flex flex-wrap gap-2" role="group" aria-labelledby="question" aria-describedby="details">
+        {% for choice in form %}
+            <label class="cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-checked:border-purple has-checked:bg-purple has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                {{ form_widget(choice, {attr: {class: 'sr-only', autofocus: loop.first and attr.autofocus}}) }}
+                {{ field_label(choice) }}
+            </label>
+        {% endfor %}
+    </div>
+{% endblock %}

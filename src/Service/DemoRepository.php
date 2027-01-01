@@ -150,6 +150,17 @@ class DemoRepository
             ),
             new Demo(
                 'turbo',
+                'multi-step-form',
+                name: 'Multi-step Form',
+                description: 'Ask one question at a time, without reloading the page.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-01',
+                tags: ['form', 'steps', 'validation', 'frame'],
+                longDescription: 'A Symfony `FormFlow` asks one question at a time, in a [`Turbo Frame`](/turbo). Each answer is validated
+                    on its own and kept in the session, without writing any JavaScript.',
+            ),
+            new Demo(
+                'turbo',
                 'infinite-scroll-2',
                 name: 'Turbo Infinite Scroll - 2/2',
                 description: 'Load the next batch automatically with a lazy Turbo Frame.',
