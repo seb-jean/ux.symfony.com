@@ -1,0 +1,72 @@
+{% set neighbors = this.neighbors %}
+{% set choices = this.choices %}
+{% set chip_class = 'cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-checked:border-purple has-checked:bg-purple has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2' %}
+
+<div {{ attributes.defaults({
+    class: 'grid bg-body text-body-text lg:h-full lg:grid-cols-[21rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]',
+}) }}>
+    <search class="flex flex-col gap-6 p-6" aria-label="Neighbors">
+        <div>
+            <div class="mb-2 flex items-baseline justify-between">
+                <label class="font-semibold" for="nearby-distance">Distance</label>
+                <output class="text-sm text-muted" for="nearby-distance">{{ distance }} km</output>
+            </div>
+            <input
+                class="w-full cursor-pointer accent-purple"
+                id="nearby-distance"
+                type="range"
+                min="1"
+                max="{{ constant('MAX_DISTANCE', this) }}"
+                value="{{ distance }}"
+                aria-valuetext="{{ distance }} km"
+                data-model="distance"
+            >
+        </div>
+
+        <fieldset>
+            <legend class="mb-2 font-semibold">Up for</legend>
+            <div class="flex flex-wrap gap-2">
+                {% for value, label in choices %}
+                    <label class="{{ chip_class }}">
+                        <input
+                            class="sr-only"
+                            type="checkbox"
+                            value="{{ value }}"
+                            data-model="activities[]"
+                            {{ value in activities ? 'checked' }}
+                        >
+                        {{ label }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+    </search>
+
+    {{ ux_map(this.map, {
+        class: 'isolate h-96 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-full',
+        role: 'region',
+        'aria-label': 'Map',
+    }) }}
+
+    <section class="flex min-h-0 flex-col border-t" aria-label="Results">
+        <p class="m-0 px-6 py-3 text-sm text-muted" role="status">
+            {{ neighbors|length }} {{ neighbors|length == 1 ? 'neighbor' : 'neighbors' }} within {{ distance }} km
+        </p>
+        <ul class="thin m-0 min-h-0 list-none divide-y overflow-y-auto p-0">
+            {% for neighbor in neighbors %}
+                <li class="flex items-center gap-4 px-6 py-3" id="neighbor-{{ neighbor.name|lower }}">
+                    <span class="text-3xl" aria-hidden="true">{{ neighbor.emoji }}</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="m-0 flex justify-between gap-2">
+                            <strong>{{ neighbor.name }}</strong>
+                            <span class="text-sm text-muted">{{ neighbor.distance < 1 ? '< 1' : '~ ' ~ neighbor.distance|round }} km</span>
+                        </p>
+                        <p class="m-0 text-sm text-muted">{{ neighbor.activities|map(activity => choices[activity])|join(', ') }}</p>
+                    </div>
+                </li>
+            {% else %}
+                <li class="px-6 py-3">Nobody here yet. Try a longer distance.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>

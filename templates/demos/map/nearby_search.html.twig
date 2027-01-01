@@ -1,0 +1,92 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% set demo_package_name = 'Map' %}
+
+{% block demo_breadcrumb %}
+    <a href="{{ url('app_map') }}">Map</a>
+{% endblock %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:NearbySearch />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/NearbySearch.php"
+                lineStart="40"
+                lineEnd="49"
+                reversed
+                :copyButton="false"
+            >
+## Keep the filters in the URL
+
+Both filters are writable `LiveProp`s, and `url: true` copies them to the query
+string. Reload the page or share its link: the search comes back.
+
+Anyone can edit a URL. The `set` hook keeps the distance between 1 and 15 km,
+wherever the value comes from.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/NearbySearch.html.twig"
+                lineStart="14"
+                lineEnd="40"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Bind the controls
+
+`data-model` links each control to its prop. Move the slider, and the component
+renders again as soon as you pause.
+
+The checkboxes share `activities[]`, so the prop receives the list of checked
+values.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/NearbySearch.php"
+                lineStart="69"
+                lineEnd="89"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Build the map from the results
+
+The map is not a `LiveProp`: each render builds it again from the current
+results, so it always matches the list. `ComponentWithMapTrait`, which keeps the
+map itself between two requests, is for actions that change a map step by step.
+
+In the browser, UX Map compares the new markers with those on screen, then adds
+and removes only the difference.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Repository/NeighborRepository.php"
+                lineStart="78"
+                lineEnd="88"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Round the position before you measure
+
+A distance tells more than it seems: measured from three places, it is enough to
+find where someone is. So the repository rounds each position to about 1 km, and
+measures from there. The exact one never reaches the page.
+
+With a database, round when you save the position, and filter by distance in the
+query.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
+
+{% block aside %}
+    <aside aria-label="Related demos" class="bg-subtle mt-12">
+        <twig:Demo:PrevNext :demo="demo" :loop="false" :relatedLiveDemo="relatedLiveDemo" />
+    </aside>
+{% endblock %}

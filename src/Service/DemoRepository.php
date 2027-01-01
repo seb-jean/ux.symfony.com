@@ -36,6 +36,17 @@ class DemoRepository
                 route: 'app_inspector',
             ),
             new Demo(
+                'map',
+                'nearby-search',
+                name: 'Nearby Search',
+                description: 'Filter a list and a map by distance and interests, from the same two props.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-01',
+                tags: ['map', 'LiveComponent', 'filters', 'url'],
+                longDescription: 'Two [`LiveProp`](/live-component) hold the filters. The list, the [`Map`](/map) and the URL
+                    follow them, without writing any JavaScript.',
+            ),
+            new Demo(
                 'pagination',
                 'pagination',
                 name: 'Live Pagination',
