@@ -1,0 +1,24 @@
+{% set is_hidden = hidden[suggestion.value] ?? false %}
+
+<li
+    id="suggestion-{{ suggestion.value }}"
+    class="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border p-5 text-center {{ is_hidden ? 'border-dashed' : 'bg-body' }}"
+>
+    {% if is_hidden %}
+        <p class="m-0 text-muted">{{ suggestion.name }} is hidden.</p>
+    {% else %}
+        <span class="text-5xl" aria-hidden="true">{{ suggestion.emoji }}</span>
+        <h2 class="m-0 font-sans text-lg font-semibold">{{ suggestion.name }}</h2>
+        <p class="m-0 text-sm text-muted">{{ suggestion.about }}</p>
+    {% endif %}
+
+    <form
+        action="{{ path('app_demo_turbo_undo_toggle', {suggestion: suggestion.value, action: is_hidden ? 'show' : 'hide'}) }}"
+        method="post"
+    >
+        <twig:Button type="submit" size="sm" :autofocus="focus|default(false)">
+            <twig:ux:icon name="lucide:{{ is_hidden ? 'undo-2' : 'eye-off' }}" />
+            {{ is_hidden ? 'Undo' : 'Hide' }}<span class="sr-only"> {{ suggestion.name }}</span>
+        </twig:Button>
+    </form>
+</li>

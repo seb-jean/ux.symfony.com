@@ -1,0 +1,80 @@
+{% extends 'demos/turbo_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <ul class="m-0 grid min-h-full list-none gap-4 bg-subtle p-6 sm:grid-cols-2 lg:grid-cols-3">
+                {% for suggestion in suggestions %}
+                    {{ include('demos/turbo/undo/_card.html.twig') }}
+                {% endfor %}
+            </ul>
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/undo/_card.html.twig"
+                lineStart="7"
+                lineEnd="23"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## One card, two states
+
+The same template renders a card and its hidden version. The two have the same
+size, so the other cards do not move.
+
+The button is in a form, so it also works without JavaScript. In your app, add a
+CSRF token to it.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Controller/Demo/UndoDemoController.php"
+                lineStart="43"
+                lineEnd="56"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Save first, undo later
+
+The choice is saved at once. Undo is one more request, not a timer: the visitor
+can take a minute to decide, or reload the page.
+
+Turbo says that it accepts a stream, and gets one. Without Turbo, the browser is
+sent back to the page.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/undo/toggle.stream.html.twig"
+                lineStart="1"
+                lineEnd="3"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Replace a single card
+
+The stream holds one card, and its target is a CSS selector. The rest of the page
+does not change, and neither does the scroll position.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/undo/_card.html.twig"
+                lineStart="19"
+                lineEnd="22"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Keep the focus
+
+The button that had the focus is gone with its card. Turbo gives the focus to the
+element with `autofocus` in the stream: here, the new button.
+
+Press Enter twice to hide a card and bring it back. A screen reader says “Undo
+Luna”, thanks to the name hidden in the button.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
