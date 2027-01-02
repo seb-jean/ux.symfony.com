@@ -1,0 +1,88 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% set demo_package_name = 'Chart.js' %}
+
+{% block demo_breadcrumb %}
+    <a href="{{ url('app_chartjs') }}">Chart.js</a>
+{% endblock %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:CompatibilityRadar />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/CompatibilityRadar.html.twig"
+                lineStart="29"
+                lineEnd="39"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## One model per slider
+
+`answers[humor]` is one key of an array, so six sliders need a single `LiveProp`.
+`debounce(100)` waits for a short pause before the component renders again.
+
+Your answer and the other one are also written above the slider: a chart alone
+says nothing to a screen reader.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/CompatibilityRadar.php"
+                lineStart="51"
+                lineEnd="54"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Check each answer
+
+The array is writable, so a visitor can send any value in it. The component reads
+each answer through this method, which always returns a number from 1 to 5.
+
+The score and the chart use the same method, so they always agree.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/CompatibilityRadar.php"
+                lineStart="69"
+                lineEnd="76"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Build the chart in PHP
+
+A `Chart` holds the data and the options of Chart.js. Here, both lines come from
+the same list of priorities, in the same order.
+
+At each render, UX Chart.js updates the chart that is on screen instead of
+drawing a new one, so the lines move.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/CompatibilityRadar.php"
+                lineStart="79"
+                lineEnd="89"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Colors for both themes
+
+Chart.js draws in a `<canvas>`, which does not know your CSS. These colors are
+readable on a light and on a dark background, so nothing changes when the visitor
+switches the theme.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
+
+{% block aside %}
+    <aside aria-label="Related demos" class="bg-subtle mt-12">
+        <twig:Demo:PrevNext :demo="demo" :loop="false" :relatedLiveDemo="relatedLiveDemo" />
+    </aside>
+{% endblock %}
