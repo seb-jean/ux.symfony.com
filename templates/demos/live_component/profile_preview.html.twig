@@ -1,0 +1,77 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:ProfilePreview />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/ProfilePreview.php"
+                lineStart="28"
+                lineEnd="30"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Edit an object
+
+The draft is a plain PHP object. `writable` lists the properties that the browser
+may change: the others stay under your control.
+
+`#[Assert\Valid]` applies the constraints of the object. A field shows its error
+once the visitor has changed it, not before.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/ProfilePreview.html.twig"
+                lineStart="15"
+                lineEnd="19"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Follow each key
+
+`data-model` sends the text shortly after the visitor stops typing. The counter
+and the preview come from the same value.
+
+There is no `maxlength`, which would cut a pasted text without a word. The visitor
+sees what is too long, and chooses what to remove.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/ProfilePreview.php"
+                lineStart="52"
+                lineEnd="58"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Hide on the server
+
+This method gives only the details that the viewer may read. Hidden ones are not
+in the HTML of the card, not even behind a `hidden` class.
+
+A form field always shows the value to its owner. The card is what the others get.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/ProfileCard.html.twig"
+                lineStart="1"
+                lineEnd="15"
+                codeCols="7"
+                :copyButton="false"
+            >
+## One card for the preview and the page
+
+The card is a component of its own, which knows nothing about the editor. It
+receives three values, so it cannot show a private detail by mistake.
+
+Use it for the real page too: the preview then shows exactly what others see.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}

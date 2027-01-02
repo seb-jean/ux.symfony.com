@@ -187,6 +187,17 @@ class DemoRepository
             ),
             new Demo(
                 'live-component',
+                'profile-preview',
+                name: 'Preview as Someone Else',
+                description: 'Edit a profile, choose who can see each detail, and check what they see.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['form', 'preview', 'privacy', 'validation'],
+                longDescription: 'The preview follows each key you press. Switch from a visitor to a match:
+                    the card only holds what they may see.',
+            ),
+            new Demo(
+                'live-component',
                 'live-download',
                 name: 'Downloading Files',
                 description: 'Download from a route or send generated content while preserving state and events.',

@@ -1,0 +1,52 @@
+<div {{ attributes.defaults({
+    class: 'grid bg-body text-body-text lg:h-full lg:grid-cols-2',
+}) }}>
+    <div class="flex flex-col gap-4 p-6 lg:overflow-y-auto">
+        <h2 class="m-0 font-sans text-base font-semibold">Your profile</h2>
+
+        <div>
+            <twig:Form:Label for="draft-name">Name</twig:Form:Label>
+            <twig:Form:Input id="draft-name" :value="draft.name" :hasError="_errors.has('draft.name')" data-model="draft.name" />
+            <twig:Form:Errors :errors="_errors.getAll('draft.name')" />
+        </div>
+
+        <div>
+            <div class="flex justify-between gap-4">
+                <twig:Form:Label for="draft-about">About you</twig:Form:Label>
+                <span class="text-sm text-muted">{{ draft.about|length }}/{{ constant('App\\Model\\ProfileDraft::ABOUT_LENGTH') }}</span>
+            </div>
+            <twig:Form:Textarea id="draft-about" rows="3" :value="draft.about" :hasError="_errors.has('draft.about')" data-model="draft.about" />
+            <twig:Form:Errors :errors="_errors.getAll('draft.about')" />
+        </div>
+
+        {% for field, label in {city: 'City', job: 'Job', phone: 'Phone'} %}
+            {% set chosen = attribute(this, field ~ 'For') %}
+            <div>
+                <twig:Form:Label for="draft-{{ field }}">{{ label }}</twig:Form:Label>
+                <div class="grid grid-cols-[minmax(0,1fr)_9rem] gap-2">
+                    <twig:Form:Input id="draft-{{ field }}" :value="attribute(draft, field)" :hasError="_errors.has('draft.' ~ field)" data-model="draft.{{ field }}" />
+                    <twig:Form:Select aria-label="Who can see it: {{ label }}" data-model="{{ field }}For">
+                        {% for audience in enum('App\\Enum\\Audience').cases %}
+                            <option value="{{ audience.value }}" {{ audience is same as(chosen) ? 'selected' }}>{{ audience.label }}</option>
+                        {% endfor %}
+                    </twig:Form:Select>
+                </div>
+                <twig:Form:Errors :errors="_errors.getAll('draft.' ~ field)" />
+            </div>
+        {% endfor %}
+    </div>
+
+    <section class="flex flex-col items-center gap-6 border-t bg-subtle p-6 lg:justify-center lg:border-t-0 lg:border-l" aria-label="Preview">
+        <fieldset class="flex flex-wrap items-center justify-center gap-2">
+            <legend class="float-left mr-2 w-auto text-sm">See it as</legend>
+            {% for value, label in {everyone: 'a visitor', matches: 'a match'} %}
+                <label class="cursor-pointer rounded-full border bg-body px-3 py-1 text-sm transition-colors has-checked:border-purple has-checked:bg-purple has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                    <input class="sr-only" type="radio" name="viewer" value="{{ value }}" data-model="viewer" {{ value == viewer.value ? 'checked' }}>
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </fieldset>
+
+        <twig:ProfileCard :name="draft.name" :about="draft.about" :details="this.details" />
+    </section>
+</div>

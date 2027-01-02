@@ -103,6 +103,7 @@ class LiveDemoController extends AbstractController
     #[Route('/live-download', name: 'app_demo_live_component_live_download')]
     #[Route('/live-remove', name: 'app_demo_live_component_live_remove')]
     #[Route('/product-form', name: 'app_demo_live_component_product_form')]
+    #[Route('/profile-preview', name: 'app_demo_live_component_profile_preview')]
     #[Route('/upload', name: 'app_demo_live_component_upload')]
     public function demo(
         DemoRepository $demoRepository,
