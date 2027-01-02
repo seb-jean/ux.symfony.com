@@ -186,6 +186,17 @@ class DemoRepository
                     EOF,
             ),
             new Demo(
+                'chartjs',
+                'compatibility-radar',
+                name: 'Compatibility Radar',
+                description: 'Move a slider, and a radar chart compares two people.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['chart', 'radar', 'range', 'LiveComponent'],
+                longDescription: 'Say what matters to you, and compare yourself with someone else. The
+                    [`Chart.js`](/chartjs) data comes from PHP, and the chart moves with each answer.',
+            ),
+            new Demo(
                 'live-component',
                 'live-download',
                 name: 'Downloading Files',

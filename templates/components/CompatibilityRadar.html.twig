@@ -1,0 +1,55 @@
+<div {{ attributes.defaults({
+    class: 'grid bg-body text-body-text lg:h-full lg:grid-cols-[28rem_minmax(0,1fr)]',
+}) }}>
+    <div class="flex flex-col gap-5 border-b p-6 lg:overflow-y-auto lg:border-r lg:border-b-0">
+        <fieldset>
+            <legend class="mb-2 font-semibold">Compare yourself with</legend>
+            <div class="flex flex-wrap gap-2">
+                {% for choice in enum('App\\Enum\\Partner').cases %}
+                    <label class="cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-checked:border-purple has-checked:bg-purple has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                        <input
+                            class="sr-only"
+                            type="radio"
+                            name="partner"
+                            value="{{ choice.value }}"
+                            data-model="partner"
+                            {{ choice is same as(partner) ? 'checked' }}
+                        >
+                        {{ choice.emoji }} {{ choice.name }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <fieldset class="grid gap-3">
+            <legend class="mb-2 font-semibold">What matters to you, from 1 to 5?</legend>
+            {% for priority in enum('App\\Enum\\Priority').cases %}
+                <div>
+                    <div class="flex justify-between gap-4 text-sm">
+                        <label for="answer-{{ priority.value }}">{{ priority.name }}</label>
+                        <span class="text-muted">You {{ this.answer(priority) }}, {{ partner.name }} {{ partner.rate(priority) }}</span>
+                    </div>
+                    <input
+                        class="w-full accent-purple"
+                        id="answer-{{ priority.value }}"
+                        type="range"
+                        min="1"
+                        max="5"
+                        value="{{ this.answer(priority) }}"
+                        data-model="debounce(100)|answers[{{ priority.value }}]"
+                    >
+                </div>
+            {% endfor %}
+        </fieldset>
+    </div>
+
+    <section class="flex min-h-0 flex-col gap-4 p-6" aria-label="Compatibility">
+        <p class="m-0 text-center" role="status">
+            <strong class="block text-4xl">{{ this.score }}%</strong>
+            in common with {{ partner.name }}
+        </p>
+        <div class="relative h-96 lg:h-auto lg:min-h-0 lg:flex-1">
+            {{ render_chart(this.chart, {role: 'img', 'aria-label': 'Radar chart of your answers and the ones of %s'|format(partner.name)}) }}
+        </div>
+    </section>
+</div>
