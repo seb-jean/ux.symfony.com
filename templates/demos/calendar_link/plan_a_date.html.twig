@@ -1,0 +1,93 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% set demo_package_name = 'CalendarLink' %}
+
+{% block demo_breadcrumb %}
+    <a href="{{ url('app_calendar_link') }}">CalendarLink</a>
+{% endblock %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:DatePlanner />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/DatePlanner.php"
+                lineStart="57"
+                lineEnd="64"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Describe the date once
+
+A `CalendarEvent` holds what every calendar needs: a title, a start, an end and
+a place. The invitation and the links read the same object, so they always say
+the same thing.
+
+Calendar services do not accept a reminder in a link, so only the `.ics` file has
+it.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/DatePlanner.php"
+                lineStart="50"
+                lineEnd="55"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Read the time where you meet
+
+`datetime-local` sends a day and a time, without a time zone. 3 PM means 3 PM in
+Paris, wherever the visitor is, so the component reads the value with the time
+zone of the place.
+
+When the field is empty, or the date has passed, there is no event, and the
+template asks for another one.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/DatePlanner.html.twig"
+                lineStart="46"
+                lineEnd="57"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Add it to any calendar
+
+`ux_calendar_links()` returns a link for each service, and a `.ics` file for
+Apple Calendar, Thunderbird and the others. Each one has a label and a URL: the
+markup is yours.
+
+The file is inside its link, as a `data:` URL, so there is no route to write.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/DatePlanner.php"
+                lineStart="67"
+                lineEnd="81"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Let the map follow the choice
+
+The map is built again at each render, with the chosen place at its center and a
+larger marker. In the browser, UX Map only changes what is different.
+
+Each place is a case of an enum, which knows its address, its position and its
+time zone. To add a place, add a case.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
+
+{% block aside %}
+    <aside aria-label="Related demos" class="bg-subtle mt-12">
+        <twig:Demo:PrevNext :demo="demo" :loop="false" :relatedLiveDemo="relatedLiveDemo" />
+    </aside>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% set event = this.event %}
+
+<div {{ attributes.defaults({
+    class: 'grid bg-body text-body-text lg:h-full lg:grid-cols-[26rem_minmax(0,1fr)]',
+}) }}>
+    <div class="flex flex-col gap-5 p-6 lg:overflow-y-auto">
+        <fieldset>
+            <legend class="mb-2 font-semibold">Where do you want to meet Luna?</legend>
+            <div class="grid gap-2">
+                {% for choice in enum('App\\Enum\\DateSpot').cases %}
+                    <label class="flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 has-checked:border-purple has-checked:ring-1 has-checked:ring-purple">
+                        <input
+                            class="accent-purple"
+                            type="radio"
+                            name="spot"
+                            value="{{ choice.value }}"
+                            data-model="spot"
+                            {{ choice is same as(spot) ? 'checked' }}
+                        >
+                        <span class="flex-1">{{ choice.activity }}</span>
+                        <span class="text-xl" aria-hidden="true">{{ choice.emoji }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <div>
+            <label class="mb-2 block font-semibold" for="date-start">When?</label>
+            <input
+                class="w-full rounded-lg border bg-body px-3 py-2 dark:scheme-dark"
+                id="date-start"
+                type="datetime-local"
+                value="{{ start }}"
+                data-model="start"
+            >
+        </div>
+
+        <section class="mt-auto rounded-xl bg-subtle p-4" aria-label="Invitation" aria-live="polite">
+            {% if event %}
+                <p class="m-0 font-semibold">{{ event.title }}</p>
+                <p class="m-0 text-sm text-muted">
+                    {{ event.start|format_datetime('full', 'short', timezone: false) }}, Paris time<br>
+                    {{ event.location }}
+                </p>
+                <ul class="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+                    {% for link in ux_calendar_links(event) %}
+                        <li>
+                            <a
+                                class="inline-flex items-center gap-2 rounded-md border px-2 py-1 text-sm hover:bg-surface"
+                                href="{{ link.url }}"
+                                {% if link.provider == 'ics' %}download="date.ics"{% else %}target="_blank" rel="noopener"{% endif %}
+                            >
+                                <twig:ux:icon name="lucide:{{ link.provider == 'ics' ? 'download' : 'calendar-plus' }}" />
+                                {{ link.label }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="m-0">Pick a day and a time in the future.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    {{ ux_map(this.map, {
+        class: 'isolate h-96 lg:h-full',
+        role: 'region',
+        'aria-label': 'Map',
+    }) }}
+</div>
