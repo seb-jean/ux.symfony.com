@@ -1,0 +1,75 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:AutoSaveSettings />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/AutoSaveSettings.php"
+                lineStart="29"
+                lineEnd="39"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Save when a setting changes
+
+`onUpdated` names the method to call when the browser changes the prop. All four
+call `save()`, so there is no form, no button and no action to write.
+
+Keep this for small, safe settings. To change a password or a card number, a Save
+button is better.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/AutoSaveSettings.php"
+                lineStart="53"
+                lineEnd="57"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Start from the saved settings
+
+`#[PreMount]` runs before the first render, and its result fills the props. After
+that, the component remembers them by itself.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/AutoSaveSettings.html.twig"
+                lineStart="7"
+                lineEnd="12"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Say that it is saved
+
+Without a button, the visitor needs a sign. `data-loading` shows “Saving…” if the
+answer takes more than 200 ms, then “Saved” takes its place.
+
+Thanks to `role="status"`, a screen reader says it too.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/AutoSaveSettings.html.twig"
+                lineStart="22"
+                lineEnd="38"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Link the settings
+
+A paused profile is not visible, so two switches have no effect. The component
+disables them, and keeps their value for later.
+
+Each one is a real checkbox with `role="switch"`: Space changes it, and a screen
+reader says “on” or “off”.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
