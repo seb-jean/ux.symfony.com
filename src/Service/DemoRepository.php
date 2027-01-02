@@ -150,6 +150,17 @@ class DemoRepository
             ),
             new Demo(
                 'turbo',
+                'dialog-form',
+                name: 'Form in a Dialog',
+                description: 'Load a form when its dialog opens, and keep the errors inside.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['Turbo', 'frame', 'dialog', 'form'],
+                longDescription: 'A lazy [`Turbo Frame`](/turbo) in a native `<dialog>`: the form loads when the dialog opens, shows its
+                    errors there, and the page behind never moves.',
+            ),
+            new Demo(
+                'turbo',
                 'infinite-scroll-2',
                 name: 'Turbo Infinite Scroll - 2/2',
                 description: 'Load the next batch automatically with a lazy Turbo Frame.',

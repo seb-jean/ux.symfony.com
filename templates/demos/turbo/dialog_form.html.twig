@@ -1,0 +1,93 @@
+{% extends 'demos/turbo_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <div class="grid min-h-full place-items-center bg-subtle p-6">
+                <div class="w-full max-w-sm rounded-2xl border bg-body p-6 text-center shadow-lg">
+                    <span class="text-7xl" aria-hidden="true">🐕</span>
+                    <h2 class="mt-3 mb-1 font-sans text-2xl font-semibold">Rex</h2>
+                    <p class="mb-4 text-muted">Runs first, asks where later.</p>
+                    <twig:Dialog id="report-rex">
+                        <twig:Dialog:Trigger>
+                            <twig:Button size="sm" {{ ...dialog_trigger_attrs }}>
+                                <twig:ux:icon name="lucide:flag" />
+                                Report
+                            </twig:Button>
+                        </twig:Dialog:Trigger>
+                        <twig:Dialog:Content class="text-left sm:max-w-md">
+                            <twig:Dialog:Header>
+                                <twig:Dialog:Title>Report Rex</twig:Dialog:Title>
+                            </twig:Dialog:Header>
+                            <turbo-frame id="report" src="{{ path('app_demo_turbo_dialog_form_report') }}" loading="lazy">
+                                <p class="m-0 py-20 text-center text-muted">Loading…</p>
+                            </turbo-frame>
+                        </twig:Dialog:Content>
+                    </twig:Dialog>
+                </div>
+            </div>
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/dialog_form.html.twig"
+                lineStart="22"
+                lineEnd="24"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Load it when it opens
+
+A lazy frame loads when it becomes visible. In a closed `<dialog>`, nothing is
+visible, so the form loads the first time the dialog opens.
+
+Most visitors never report anyone: their page does not pay for this form.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Controller/Demo/DialogFormDemoController.php"
+                lineStart="38"
+                lineEnd="47"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Write a normal controller
+
+Nothing here is about dialogs. With errors, `render()` answers with the status
+422, and Turbo shows the form again in its frame. Without errors, Turbo follows the
+redirect, and the frame shows the thank you message.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Form/ReportForm.php"
+                lineStart="44"
+                lineEnd="47"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Ask for more when it helps
+
+`When` applies a constraint only if its expression is true. Here, the details are
+required for “Something else”, and optional for the other reasons.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/turbo/dialog_form/_sent.html.twig"
+                lineStart="1"
+                lineEnd="6"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Stay in the dialog
+
+Each answer holds a frame with the same `id`, so it replaces the content of the
+dialog. `autofocus` moves the focus to the Close button, and Escape closes the
+dialog too: the browser does it for a native `<dialog>`.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
