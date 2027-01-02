@@ -1,0 +1,47 @@
+<div {{ attributes.defaults({
+    class: 'grid min-h-full place-items-center bg-subtle p-6 text-body-text',
+}) }}>
+    <section class="w-full max-w-xl rounded-2xl border bg-body p-6 shadow-lg" aria-labelledby="settings-title">
+        <div class="mb-4 flex items-center justify-between gap-4">
+            <h2 id="settings-title" class="m-0 font-sans text-xl font-semibold">Settings</h2>
+            <p class="m-0 text-sm text-muted" role="status">
+                <span data-loading="hide">
+                    {% if saved %}<twig:ux:icon name="lucide:check" /> Saved{% endif %}
+                </span>
+                <span data-loading="delay(200)|show" style="display: none">Saving…</span>
+            </p>
+        </div>
+
+        <ul class="m-0 list-none divide-y p-0">
+            {% for model, setting in {
+                paused: {label: 'Pause my profile', help: 'Nobody sees it, and your matches can still write to you.'},
+                showAge: {label: 'Show my age', help: 'Your birthday always stays private.'},
+                showDistance: {label: 'Show the distance', help: 'Rounded to the kilometer.'},
+                readReceipts: {label: 'Show when I have read a message', help: 'You also see when the others have read yours.'},
+            } %}
+                {% set disabled = paused and model in ['showAge', 'showDistance'] %}
+                <li class="py-3">
+                    <label class="flex items-center justify-between gap-4 {{ disabled ? 'opacity-50' : 'cursor-pointer' }}">
+                        <span>
+                            <span class="block font-medium">{{ setting.label }}</span>
+                            <span id="help-{{ model }}" class="block text-sm text-muted">{{ setting.help }}</span>
+                        </span>
+                        <input
+                            class="relative h-6 w-10 shrink-0 cursor-[inherit] appearance-none rounded-full border text-muted transition-colors before:absolute before:top-[3px] before:left-[3px] before:size-4 before:rounded-full before:bg-current before:transition-transform checked:border-purple checked:bg-purple checked:text-white checked:before:translate-x-4 forced-colors:appearance-auto forced-colors:before:hidden"
+                            type="checkbox"
+                            role="switch"
+                            aria-describedby="help-{{ model }}"
+                            data-model="{{ model }}"
+                            {{ attribute(this, model) ? 'checked' }}
+                            {{ disabled ? 'disabled' }}
+                        >
+                    </label>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="mt-4 text-right">
+            <twig:Button size="sm" data-action="live#action" data-live-action-param="reset">Use the default settings</twig:Button>
+        </div>
+    </section>
+</div>

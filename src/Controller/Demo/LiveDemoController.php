@@ -95,6 +95,7 @@ class LiveDemoController extends AbstractController
     }
 
     #[Route('/{demo}', name: 'app_demo_live_component_demo')]
+    #[Route('/auto-save', name: 'app_demo_live_component_auto_save')]
     #[Route('/auto-validating-form', name: 'app_demo_live_component_auto_validating_form')]
     #[Route('/chartjs', name: 'app_demo_live_component_chartjs')]
     #[Route('/dependent-form-fields', name: 'app_demo_live_component_dependent_form_fields')]

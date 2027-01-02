@@ -200,6 +200,17 @@ class DemoRepository
             ),
             new Demo(
                 'live-component',
+                'auto-save',
+                name: 'Auto-Saved Settings',
+                description: 'Save each setting when it changes, and say so.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['settings', 'checkbox', 'loading', 'save'],
+                longDescription: 'There is no Save button: each switch is saved as soon as it changes. Reload the page,
+                    and your choices are still there.',
+            ),
+            new Demo(
+                'live-component',
                 'infinite-scroll-2',
                 name: 'Infinite Scroll - 2/2',
                 description: 'Automatically load more products on scroll with a Live Component and IntersectionObserver.',
