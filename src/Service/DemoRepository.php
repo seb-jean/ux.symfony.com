@@ -36,6 +36,17 @@ class DemoRepository
                 route: 'app_inspector',
             ),
             new Demo(
+                'calendar-link',
+                'plan-a-date',
+                name: 'Plan a Date',
+                description: 'Pick a place and a time, then save the date in any calendar.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['calendar', 'map', 'LiveComponent', 'time zone'],
+                longDescription: 'Choose where and when to meet Luna. The map, the invitation and the
+                    [`CalendarLink`](/calendar-link) buttons follow, without writing any JavaScript.',
+            ),
+            new Demo(
                 'pagination',
                 'pagination',
                 name: 'Live Pagination',

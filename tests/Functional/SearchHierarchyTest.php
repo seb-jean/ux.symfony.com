@@ -124,6 +124,7 @@ final class SearchHierarchyTest extends KernelTestCase
         yield 'live memory demo' => ['/demos/live-memory/', ['Demos', 'Live Components', 'Live Memory Card Game']];
         yield 'live infinite scroll 1/2' => ['/demos/live-component/infinite-scroll', ['Demos', 'Live Components', 'Infinite Scroll - 1/2']];
         yield 'live infinite scroll 2/2' => ['/demos/live-component/infinite-scroll-2', ['Demos', 'Live Components', 'Infinite Scroll - 2/2']];
+        yield 'calendar link demo' => ['/demos/calendar-link/plan-a-date', ['Demos', 'CalendarLink', 'Plan a Date']];
         yield 'turbo infinite scroll 1/2' => ['/demos/turbo/infinite-scroll', ['Demos', 'Turbo', 'Turbo Infinite Scroll - 1/2']];
         yield 'turbo infinite scroll 2/2' => ['/demos/turbo/infinite-scroll-2', ['Demos', 'Turbo', 'Turbo Infinite Scroll - 2/2']];
         yield 'pagination demo' => ['/demos/pagination/themes', ['Demos', 'Pagination', 'Pagination Themes']];
