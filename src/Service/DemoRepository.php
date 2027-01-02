@@ -150,6 +150,17 @@ class DemoRepository
             ),
             new Demo(
                 'turbo',
+                'undo',
+                name: 'Undo an Action',
+                description: 'Hide a card at once, and let the visitor change their mind.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['Turbo', 'stream', 'undo', 'form'],
+                longDescription: 'No “Are you sure?” dialog: the card hides, and an Undo button takes its place. Each click gets
+                    a [`Turbo Stream`](/turbo) back, which replaces a single card.',
+            ),
+            new Demo(
+                'turbo',
                 'infinite-scroll-2',
                 name: 'Turbo Infinite Scroll - 2/2',
                 description: 'Load the next batch automatically with a lazy Turbo Frame.',
