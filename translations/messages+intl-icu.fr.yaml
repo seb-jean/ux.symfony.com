@@ -31,3 +31,17 @@ published_at: 'Publié le {publication_date, date} - {publication_date, time, sh
 # Numbers
 progress: '{progress, number, percent} du travail est fait'
 value_of_object: "Cet artéfact vaut {price, number, ::currency/EUR}"
+
+# Notifications
+notification_likes: >-
+  {count, plural, offset:1
+      =1    {{name} aime votre profil}
+      one   {{name} et une autre personne aiment votre profil}
+      other {{name} et # autres personnes aiment votre profil}
+  }
+notification_messages: >-
+  {count, plural,
+      one   {{name} vous a envoyé un message}
+      other {{name} vous a envoyé # messages}
+  }
+notification_distance: '{name} est à {distance, number} km'

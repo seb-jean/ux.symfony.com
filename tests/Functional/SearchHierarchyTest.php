@@ -127,6 +127,7 @@ final class SearchHierarchyTest extends KernelTestCase
         yield 'turbo infinite scroll 1/2' => ['/demos/turbo/infinite-scroll', ['Demos', 'Turbo', 'Turbo Infinite Scroll - 1/2']];
         yield 'turbo infinite scroll 2/2' => ['/demos/turbo/infinite-scroll-2', ['Demos', 'Turbo', 'Turbo Infinite Scroll - 2/2']];
         yield 'pagination demo' => ['/demos/pagination/themes', ['Demos', 'Pagination', 'Pagination Themes']];
+        yield 'translator demo' => ['/demos/translator/notification-feed', ['Demos', 'Translator', 'Live Notifications in Two Languages']];
         yield 'upload demo' => ['/demos/upload/keep-files', ['Demos', 'Upload', 'Keep Files on Errors']];
 
         yield 'kit list' => ['/kits', ['Kits', 'UI Kits']];

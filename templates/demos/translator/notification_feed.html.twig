@@ -1,0 +1,121 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% set demo_package_name = 'Translator' %}
+
+{% block demo_breadcrumb %}
+    <a href="{{ url('app_translator') }}">Translator</a>
+{% endblock %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <div class="grid min-h-full place-items-center bg-subtle p-6 text-body-text" data-controller="notification-feed">
+                <section class="w-full max-w-xl rounded-2xl border bg-body p-6 shadow-lg" aria-labelledby="notifications-title">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+                        <h2 id="notifications-title" class="m-0 font-sans text-xl font-semibold">Notifications</h2>
+                        <fieldset class="flex gap-2">
+                            <legend class="sr-only">Language</legend>
+                            {% for locale, language in {en: 'English', fr: 'Français'} %}
+                                <label lang="{{ locale }}" class="cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors has-checked:border-purple has-checked:bg-purple has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+                                    <input class="sr-only" type="radio" name="language" value="{{ locale }}" autocomplete="off" data-action="notification-feed#switch" {{ loop.first ? 'checked' }}>
+                                    {{ language }}
+                                </label>
+                            {% endfor %}
+                        </fieldset>
+                    </div>
+
+                    <ul class="m-0 list-none divide-y p-0" lang="en" aria-live="polite" data-notification-feed-target="list">
+                        {% for notification in notifications %}
+                            <li class="flex items-center gap-4 py-4">
+                                <span class="text-3xl" aria-hidden="true">{{ notification.emoji }}</span>
+                                <span
+                                    data-notification-feed-target="notification"
+                                    data-message="{{ notification.message }}"
+                                    data-parameters="{{ notification.parameters|json_encode }}"
+                                >{{ notification.message|trans(notification.parameters, locale: 'en') }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <twig:Button size="sm" data-action="notification-feed#receive" data-notification-feed-message-param="notification_likes">
+                            <twig:ux:icon name="lucide:heart" /> Receive a like
+                        </twig:Button>
+                        <twig:Button size="sm" data-action="notification-feed#receive" data-notification-feed-message-param="notification_messages">
+                            <twig:ux:icon name="lucide:mail" /> Receive a message
+                        </twig:Button>
+                    </div>
+                </section>
+            </div>
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="translations/messages+intl-icu.en.yaml"
+                lineStart="38"
+                lineEnd="43"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Let the translation count
+
+“Luna likes your profile”, then “Luna and one other person”. With `offset:1`, the
+`#` is the number of the other people, and the code never looks at the plural.
+
+Each language has its own rules, in its own file.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/demos/translator/notification_feed.html.twig"
+                lineStart="32"
+                lineEnd="35"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Render it in Twig first
+
+The first sentences come from the server, so they are there before the
+JavaScript. Each one also carries its key and its parameters: all that the browser
+needs to write it again.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="assets/controllers/notification-feed-controller.js"
+                lineStart="15"
+                lineEnd="22"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Send data, not sentences
+
+When something happens, the browser only needs a key and some numbers. The server
+does not have to know in which language each visitor reads.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="assets/controllers/notification-feed-controller.js"
+                lineStart="8"
+                lineEnd="12"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Switch without a request
+
+Both languages are already in the page, so the switch is immediate. The `lang`
+attribute follows, and a screen reader takes the right voice.
+
+Look at the distance: “1.5 km” becomes “1,5 km”.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
+
+{% block aside %}
+    <aside aria-label="Related demos" class="bg-subtle mt-12">
+        <twig:Demo:PrevNext :demo="demo" :loop="false" :relatedLiveDemo="relatedLiveDemo" />
+    </aside>
+{% endblock %}
