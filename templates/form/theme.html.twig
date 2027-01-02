@@ -97,7 +97,12 @@
                 <option value=""{{ selected_value is empty ? ' selected' }}>{{ placeholder }}</option>
             {%- endif -%}
             {%- for label, choice in field_choices(form) -%}
-                <option value="{{ choice }}"{{ (is_multiple ? choice in selected_value : choice == selected_value) ? ' selected' }}>{{ label }}</option>
+                {# With `group_by`, the label is the name of the group, and the choice is the list of its options. #}
+                {%- if choice is iterable %}<optgroup label="{{ label }}">{% endif -%}
+                {%- for option_label, option in choice is iterable ? choice : {(label): choice} -%}
+                    <option value="{{ option }}"{{ (is_multiple ? option in selected_value : option == selected_value) ? ' selected' }}>{{ option_label }}</option>
+                {%- endfor -%}
+                {%- if choice is iterable %}</optgroup>{% endif -%}
             {%- endfor -%}
         {%- endblock -%}
     {% endcomponent %}

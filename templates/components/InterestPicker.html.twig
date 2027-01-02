@@ -1,0 +1,38 @@
+{% set interests = this.interests %}
+
+<div {{ attributes.defaults({
+    class: 'grid bg-body text-body-text lg:h-full lg:grid-cols-[26rem_minmax(0,1fr)]',
+}) }}>
+    <div class="border-b p-6 lg:border-r lg:border-b-0">
+        {{ form_start(form) }}
+            <div data-live-ignore>
+                {{ form_row(form.interests) }}
+            </div>
+        {{ form_end(form) }}
+    </div>
+
+    <section class="p-6 lg:overflow-y-auto" aria-label="People like you">
+        <p class="mb-4 font-semibold" role="status">
+            {{ this.profiles ? 'People who like the same things: %d'|format(this.profiles|length) : 'Choose an interest to meet someone' }}
+        </p>
+        <ol class="m-0 grid list-none gap-3 p-0">
+            {% for profile in this.profiles %}
+                {% set shared = profile.shared(interests) %}
+                <li id="profile-{{ profile.name|lower }}" class="flex items-center gap-4 rounded-xl border p-3">
+                    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-subtle text-2xl" aria-hidden="true">{{ profile.emoji }}</span>
+                    <div class="min-w-0 flex-1">
+                        <strong>{{ profile.name }}</strong>
+                        <ul class="m-0 mt-1 flex list-none flex-wrap gap-1 p-0 text-sm">
+                            {% for interest in profile.interests %}
+                                <li class="rounded-full border px-2 {{ interest in shared ? 'border-purple bg-purple text-white' : 'text-muted' }}">
+                                    {{- interest.label -}}
+                                    {% if interest in shared %}<span class="sr-only"> (in common)</span>{% endif -%}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </li>
+            {% endfor %}
+        </ol>
+    </section>
+</div>

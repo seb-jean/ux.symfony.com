@@ -149,6 +149,17 @@ class DemoRepository
                     page halfway: selecting the same file again sends only the missing chunks.',
             ),
             new Demo(
+                'autocomplete',
+                'interest-picker',
+                name: 'Interest Picker',
+                description: 'Search in grouped options, choose up to five, and see who likes the same things.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['autocomplete', 'tags', 'enum', 'LiveComponent'],
+                longDescription: 'One form option turns a multiple select into a searchable
+                    [`Autocomplete`](/autocomplete) field. With a Live Component, each choice updates the list.',
+            ),
+            new Demo(
                 'turbo',
                 'infinite-scroll-2',
                 name: 'Turbo Infinite Scroll - 2/2',

@@ -1,0 +1,87 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% set demo_package_name = 'Autocomplete' %}
+
+{% block demo_breadcrumb %}
+    <a href="{{ url('app_autocomplete') }}">Autocomplete</a>
+{% endblock %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:InterestPicker />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Form/InterestPickerForm.php"
+                lineStart="29"
+                lineEnd="42"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Start from a form field
+
+The field is an `EnumType`, with `group_by` to sort the interests by category.
+`autocomplete: true` turns its select into a searchable field: type a few
+letters, then press Enter.
+
+`maxItems` stops at five in the browser. A visitor can get around it, so the
+`Count` constraint is there too.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/InterestPicker.php"
+                lineStart="38"
+                lineEnd="41"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Read the choice
+
+`ComponentWithFormTrait` submits the form at each change. The component then
+reads it like a controller would: a list of `Interest`, not a list of strings.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Repository/ProfileRepository.php"
+                lineStart="24"
+                lineEnd="29"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Put the closest profiles first
+
+The list keeps the profiles with something in common, and the ones who share the
+most interests come first.
+
+With a database, count the shared interests in the query, so that you can
+paginate the result.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/InterestPicker.html.twig"
+                lineStart="7"
+                lineEnd="11"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Leave the field alone
+
+Only the list changes, so the field does not need a new render.
+`data-live-ignore` tells the Live Component to skip it: the field keeps the
+focus, and you can choose several interests without leaving the keyboard.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
+
+{% block aside %}
+    <aside aria-label="Related demos" class="bg-subtle mt-12">
+        <twig:Demo:PrevNext :demo="demo" :loop="false" :relatedLiveDemo="relatedLiveDemo" />
+    </aside>
+{% endblock %}
