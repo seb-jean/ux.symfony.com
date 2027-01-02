@@ -1,0 +1,16 @@
+<turbo-frame id="report">
+    {{ form_start(form, {attr: {novalidate: true}}) }}
+        <fieldset class="mb-4">
+            <legend class="mb-2 font-semibold">{{ form.reason.vars.label }}</legend>
+            {% for choice in form.reason %}
+                {{ form_row(choice, {row_attr: {class: 'mb-2'}, attr: {autofocus: loop.first and form.details.vars.valid}}) }}
+            {% endfor %}
+            {{ form_errors(form.reason) }}
+        </fieldset>
+        {{ form_row(form.details, {attr: {autofocus: not form.details.vars.valid}}) }}
+        <div class="flex justify-end gap-2">
+            <twig:Button data-action="dialog#close">Cancel</twig:Button>
+            <twig:Button type="submit" variant="primary">Send the report</twig:Button>
+        </div>
+    {{ form_end(form) }}
+</turbo-frame>
