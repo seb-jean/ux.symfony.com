@@ -267,6 +267,17 @@ class DemoRepository
                     EOF,
             ),
             new Demo(
+                'translator',
+                'notification-feed',
+                name: 'Live Notifications in Two Languages',
+                description: 'Count, translate and switch the language in the browser.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['translation', 'plural', 'ICU', 'Stimulus'],
+                longDescription: 'With [`Translator`](/translator), JavaScript reads the same translations as Twig. A new like arrives:
+                    the sentence changes, plural included, in the language of the visitor.',
+            ),
+            new Demo(
                 'live-component',
                 'dependent-form-fields',
                 name: 'Dependent Form Fields',
