@@ -1,0 +1,44 @@
+{% set partner = this.partner %}
+{% set seconds_left = this.secondsLeft %}
+
+<div {{ attributes.defaults({
+    class: 'grid min-h-full place-items-center bg-subtle p-6 text-body-text',
+}) }} {{ seconds_left ? 'data-poll="delay(1000)|$render"' }}>
+    <section class="flex min-h-[28rem] w-full max-w-md flex-col items-center justify-center gap-4 rounded-2xl border bg-body p-6 text-center shadow-lg" aria-label="Speed dating">
+        {% if not partner %}
+            <span class="text-7xl" aria-hidden="true">💜</span>
+            <p class="m-0 text-xl font-semibold" role="status">
+                {{ liked ? 'You want to see %s again.'|format(liked|join(', ', ' and ')) : 'Nobody this time. There is always another evening!' }}
+            </p>
+            <twig:Button id="speed-dating-button" data-action="live#action" data-live-action-param="restart">Start again</twig:Button>
+        {% else %}
+            <p class="m-0 text-sm text-muted">Date {{ round + 1 }} of {{ enum('App\\Enum\\SpeedDater').cases|length }}</p>
+            <span class="text-7xl" aria-hidden="true">{{ partner.emoji }}</span>
+            <h2 class="m-0 font-sans text-2xl font-semibold">{{ partner.name }}</h2>
+
+            {% if seconds_left %}
+                <p class="m-0 text-lg" role="status">“{{ this.question }}”</p>
+                <p class="m-0 text-4xl font-semibold tabular-nums" role="timer">0:{{ '%02d'|format(seconds_left) }}</p>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-subtle" aria-hidden="true">
+                    <div
+                        class="h-full bg-purple transition-[width] duration-1000 ease-linear"
+                        style="width: {{ (100 * seconds_left / constant('App\\Twig\\Components\\SpeedDating::SECONDS'))|round }}%"
+                    ></div>
+                </div>
+            {% elseif endsAt %}
+                <p class="m-0 text-lg" role="status">Time is up!</p>
+            {% else %}
+                <p class="m-0 text-muted">You have {{ constant('App\\Twig\\Components\\SpeedDating::SECONDS') }} seconds.</p>
+            {% endif %}
+
+            <div class="flex flex-wrap justify-center gap-2">
+                {% if endsAt %}
+                    <twig:Button data-action="live#action" data-live-action-param="answer" data-live-like-param="0">Next</twig:Button>
+                    <twig:Button id="speed-dating-button" variant="primary" data-action="live#action" data-live-action-param="answer" data-live-like-param="1">See you again</twig:Button>
+                {% else %}
+                    <twig:Button id="speed-dating-button" variant="primary" data-action="live#action" data-live-action-param="start">Say hello</twig:Button>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+</div>

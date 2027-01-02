@@ -225,6 +225,17 @@ class DemoRepository
             ),
             new Demo(
                 'live-component',
+                'speed-dating',
+                name: 'Countdown with Polling',
+                description: 'Thirty seconds to meet someone, with a clock that stays on the server.',
+                author: 'seb-jean',
+                publishedAt: '2027-01-02',
+                tags: ['polling', 'timer', 'countdown', 'game'],
+                longDescription: 'A speed dating evening: the component asks the server for the time each second, and
+                    stops when the time is up.',
+            ),
+            new Demo(
+                'live-component',
                 'live-memory',
                 name: 'Live Memory Card Game',
                 description: 'A Memorable Game UX with Live Components!',

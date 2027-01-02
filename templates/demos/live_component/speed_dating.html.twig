@@ -1,0 +1,74 @@
+{% extends 'demos/live_demo.html.twig' %}
+
+{% block demo_container %}
+    <div class="mx-auto mb-16 max-w-[1328px] px-4 sm:px-6">
+        <twig:Browser class="shadow-blur shadow-blur--rainbow w-full" frameClass="lg:aspect-video">
+            <twig:SpeedDating />
+        </twig:Browser>
+    </div>
+
+    <section class="bg-subtle border-t py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col px-4 sm:px-6">
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/SpeedDating.php"
+                lineStart="49"
+                lineEnd="52"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Keep the clock on the server
+
+The component remembers when the date ends, not how many seconds are left. Each
+render counts them again, so a slow answer or a closed laptop changes nothing.
+
+`$endsAt` is not writable: the visitor cannot give themselves more time.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/SpeedDating.html.twig"
+                lineStart="4"
+                lineEnd="6"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Poll only when you need to
+
+`data-poll` renders the component each second. At the end of the countdown, the
+attribute goes away, and the requests stop.
+
+For a long wait, choose a longer delay. To tell many visitors at the same time, use
+Mercure instead.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="src/Twig/Components/SpeedDating.php"
+                lineStart="54"
+                lineEnd="60"
+                reversed
+                codeCols="7"
+                :copyButton="false"
+            >
+## Derive the rest
+
+The question also comes from the time left: a new one every ten seconds. There is
+nothing more to store, and nothing that can get out of step.
+            </twig:Code:CodeWithExplanationRow>
+
+            <twig:Code:CodeWithExplanationRow
+                filename="templates/components/SpeedDating.html.twig"
+                lineStart="20"
+                lineEnd="26"
+                codeCols="7"
+                :copyButton="false"
+            >
+## Do not count aloud
+
+`role="timer"` tells a screen reader what the number is, without reading it each
+second. The question has `role="status"`, so a new one is read.
+
+The bar moves with a CSS transition of one second, so it looks continuous.
+            </twig:Code:CodeWithExplanationRow>
+        </div>
+    </section>
+{% endblock %}
